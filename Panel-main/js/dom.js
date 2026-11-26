@@ -2,6 +2,9 @@
 // DOM MODULE - Rendering functions
 // ============================================================================
 const DOM = {
+  // Stella "fissa in alto" (SVG inline: il subset Font Awesome vendorizzato non include fa-star)
+  STAR_SVG: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.401 8.169L12 18.896l-7.335 3.868 1.401-8.169L.132 9.21l8.2-1.192z"/></svg>',
+
   // Cache DOM references
   clientsList: document.getElementById('clientsList'),
   notesList: document.getElementById('notesList'),
@@ -78,7 +81,7 @@ const DOM = {
 
   // Notes rendering
   renderNotes() {
-    const notes = Notes.getAll();
+    const notes = Notes.getAll().slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
     DOM.notesList.innerHTML = '';
 
     if (notes.length === 0) {
@@ -92,15 +95,16 @@ const DOM = {
 
     notes.forEach(note => {
       const li = document.createElement('li');
-      li.className = 'note-item' + (note.completed ? ' note-item--completed' : '');
+      li.className = 'note-item' + (note.completed ? ' note-item--completed' : '') + (note.pinned ? ' note-item--pinned' : '');
       li.innerHTML = `
-        <input type="checkbox" class="note-item__checkbox" data-toggle-note="${note.id}" ${note.completed ? 'checked' : ''} aria-label="Completata" title="Segna come completata">
+        <button class="pin-star${note.pinned ? ' is-pinned' : ''}" type="button" data-pin-note="${note.id}" aria-pressed="${note.pinned ? 'true' : 'false'}" title="${note.pinned ? 'Fissata in alto (clic per togliere)' : 'Fissa in alto'}" aria-label="Fissa in alto">${DOM.STAR_SVG}</button>
         <div class="note-item__content">
           <div class="note-item__text">${Utils.escapeHtml(note.text)}</div>
           <button class="note-item__more" type="button" data-note-more hidden>Mostra di più</button>
           <div class="note-item__date">${Utils.formatDate(note.createdAt)}</div>
         </div>
         <div class="note-item__actions">
+          <button class="complete-btn${note.completed ? ' is-done' : ''}" type="button" data-toggle-note="${note.id}" aria-pressed="${note.completed ? 'true' : 'false'}" title="${note.completed ? 'Completata (clic per annullare)' : 'Segna come completata'}"><i class="fa-solid fa-check-circle" aria-hidden="true"></i><span>Completata</span></button>
           <button class="note-item__edit" title="Modifica nota" data-edit-note="${note.id}">
             <i class="fa-solid fa-pen"></i>
           </button>
@@ -133,7 +137,7 @@ const DOM = {
 
   // Tasks rendering (lista semplice). Aggiorna sempre anche la bacheca Kanban.
   renderTasks() {
-    const tasks = Tasks.getAll();
+    const tasks = Tasks.getAll().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
     DOM.tasksList.innerHTML = '';
 
     if (tasks.length === 0) {
@@ -145,13 +149,12 @@ const DOM = {
     } else {
       tasks.forEach(task => {
         const li = document.createElement('li');
-        li.className = `task-item ${task.completed ? 'task-item--completed' : ''}`;
+        li.className = `task-item ${task.completed ? 'task-item--completed' : ''}${task.pinned ? ' task-item--pinned' : ''}`;
         li.innerHTML = `
-          <input type="checkbox"  class="task-item__checkbox"
-                 data-toggle-task="${task.id}"
-                 ${task.completed ? 'checked' : ''}>
+          <button class="pin-star${task.pinned ? ' is-pinned' : ''}" type="button" data-pin-task="${task.id}" aria-pressed="${task.pinned ? 'true' : 'false'}" title="${task.pinned ? 'Fissata in alto (clic per togliere)' : 'Fissa in alto'}" aria-label="Fissa in alto">${DOM.STAR_SVG}</button>
           <span class="task-item__text">${Utils.escapeHtml(task.text)}</span>
           <div class="task-item__actions">
+            <button class="complete-btn${task.completed ? ' is-done' : ''}" type="button" data-toggle-task="${task.id}" aria-pressed="${task.completed ? 'true' : 'false'}" title="${task.completed ? 'Completata (clic per annullare)' : 'Segna come completata'}"><i class="fa-solid fa-check-circle" aria-hidden="true"></i><span>Completata</span></button>
             <button class="task-item__action-btn" title="Modifica" data-edit-task="${task.id}">
               <i class="fa-solid fa-pen"></i>
             </button>

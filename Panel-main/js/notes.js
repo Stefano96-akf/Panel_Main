@@ -16,6 +16,7 @@ const Notes = {
       id: Utils.generateId(),
       text,
       completed: false,
+      pinned: false,
       createdAt: new Date().toISOString()
     };
     notes.unshift(newNote);
@@ -38,6 +39,16 @@ const Notes = {
     const note = notes.find(n => n.id === id);
     if (!note) return false;
     note.completed = !note.completed;
+    Notes.save(notes);
+    return true;
+  },
+
+  // Fissa/sfissa la nota in cima alla lista (stella).
+  togglePin(id) {
+    const notes = Notes.getAll();
+    const note = notes.find(n => n.id === id);
+    if (!note) return false;
+    note.pinned = !note.pinned;
     Notes.save(notes);
     return true;
   },

@@ -13,6 +13,7 @@ const Tasks = {
       text: task.text || '',
       status,
       completed: task.completed != null ? !!task.completed : (status === 'done'),
+      pinned: task.pinned != null ? !!task.pinned : false,
       createdAt: task.createdAt || new Date().toISOString()
     };
   },
@@ -48,6 +49,14 @@ const Tasks = {
     const tasks = Tasks.getAll();
     const task = tasks.find(t => t.id === id);
     if (task) { task.completed = !task.completed; Tasks.save(tasks); }
+    return true;
+  },
+
+  // Fissa/sfissa l'attività in cima alla lista (stella).
+  togglePin(id) {
+    const tasks = Tasks.getAll();
+    const task = tasks.find(t => t.id === id);
+    if (task) { task.pinned = !task.pinned; Tasks.save(tasks); }
     return true;
   },
 

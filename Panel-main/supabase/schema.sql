@@ -39,6 +39,7 @@ create table if not exists public.notes (
   user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
   text        text not null,
   completed   boolean not null default false,
+  pinned      boolean not null default false,
   created_at  timestamptz not null default now()
 );
 
@@ -48,6 +49,7 @@ create table if not exists public.tasks (
   text        text not null,
   status      text not null default 'todo' check (status in ('todo','doing','done')),
   completed   boolean not null default false,
+  pinned      boolean not null default false,
   created_at  timestamptz not null default now()
 );
 

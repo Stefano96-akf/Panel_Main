@@ -123,13 +123,13 @@ Chiavi in `Storage.keys` più alcune ausiliarie. Ogni record ha `id` (stringa da
 { "id": "...", "name": "...", "description": "...", "createdAt": "ISO" }
 
 // panel_notes    → array
-// `completed` = flag indipendente (come i task) per la lista Note.
-{ "id": "...", "text": "...", "completed": false, "createdAt": "ISO" }
+// `completed` = flag indipendente; `pinned` = fissata in cima alla lista (stella).
+{ "id": "...", "text": "...", "completed": false, "pinned": false, "createdAt": "ISO" }
 
 // panel_tasks    → array
 // `status` = id della colonna nella bacheca `boardId`; `completed` è un flag
-// indipendente usato dalla lista "Attività".
-{ "id": "...", "boardId": "...", "text": "...", "status": "<colId>", "completed": false, "createdAt": "ISO" }
+// indipendente usato dalla lista "Attività"; `pinned` = fissata in cima (stella).
+{ "id": "...", "boardId": "...", "text": "...", "status": "<colId>", "completed": false, "pinned": false, "createdAt": "ISO" }
 
 // panel_boards   → array (bacheche Kanban, max 3)
 { "id": "...", "name": "...", "cols": [{ "id": "todo", "label": "Da fare" }, ...], "createdAt": "ISO" }

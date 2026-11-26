@@ -937,9 +937,49 @@ select {
   transform: translateY(-2px);
 }
 
-.note-item__checkbox { flex-shrink: 0; margin-top: 4px; cursor: pointer; }
 .note-item--completed { opacity: 0.6; }
 .note-item--completed .note-item__text { text-decoration: line-through; color: var(--color-text-muted); }
+
+/* ---- Controlli condivisi note/attività: stella "fissa in alto" + bottone "Completata" ---- */
+.pin-star {
+  flex-shrink: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xs);
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--duration-fast) var(--ease-in-out);
+}
+.pin-star svg { width: 16px; height: 16px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.pin-star:hover { color: var(--color-warning); background-color: rgba(245, 158, 11, 0.12); }
+.pin-star.is-pinned { color: var(--color-warning); }
+.pin-star.is-pinned svg { fill: currentColor; stroke: currentColor; }
+
+.complete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-in-out);
+}
+.complete-btn:hover { border-color: var(--color-success); color: var(--color-success); }
+.complete-btn.is-done { background: var(--color-success); border-color: var(--color-success); color: #fff; }
+@media (max-width: 520px) {
+  .complete-btn span { display: none; }
+}
 
 .note-item__content {
   flex: 1;
@@ -1033,10 +1073,6 @@ select {
 .task-item--completed .task-item__text {
   text-decoration: line-through;
   color: var(--color-text-muted);
-}
-
-.task-item__checkbox {
-  flex-shrink: 0;
 }
 
 .task-item__text {

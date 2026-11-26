@@ -37,16 +37,16 @@ const SupaSync = {
     },
     panel_notes: {
       table: 'notes',
-      toRow: (n, uid, ws) => ({ id: n.id, user_id: uid, workspace_id: ws, text: n.text || '', completed: !!n.completed, created_at: n.createdAt }),
-      toApp: (r) => ({ id: r.id, text: r.text, completed: !!r.completed, createdAt: r.created_at })
+      toRow: (n, uid, ws) => ({ id: n.id, user_id: uid, workspace_id: ws, text: n.text || '', completed: !!n.completed, pinned: !!n.pinned, created_at: n.createdAt }),
+      toApp: (r) => ({ id: r.id, text: r.text, completed: !!r.completed, pinned: !!r.pinned, createdAt: r.created_at })
     },
     panel_tasks: {
       table: 'tasks',
       // board_id è NOT NULL in cloud: i task senza bacheca (orfani transitori)
       // vengono esclusi dal push (li adotta Boards.ensureDefaultAndAdopt()).
       filter: (r) => !!r.board_id,
-      toRow: (t, uid, ws) => ({ id: t.id, user_id: uid, workspace_id: ws, board_id: t.boardId || null, text: t.text || '', status: t.status || (t.completed ? 'done' : 'todo'), completed: !!t.completed, created_at: t.createdAt }),
-      toApp: (r) => ({ id: r.id, text: r.text, status: r.status, completed: !!r.completed, boardId: r.board_id, createdAt: r.created_at })
+      toRow: (t, uid, ws) => ({ id: t.id, user_id: uid, workspace_id: ws, board_id: t.boardId || null, text: t.text || '', status: t.status || (t.completed ? 'done' : 'todo'), completed: !!t.completed, pinned: !!t.pinned, created_at: t.createdAt }),
+      toApp: (r) => ({ id: r.id, text: r.text, status: r.status, completed: !!r.completed, pinned: !!r.pinned, boardId: r.board_id, createdAt: r.created_at })
     },
     panel_appointments: {
       table: 'appointments',

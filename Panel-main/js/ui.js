@@ -524,19 +524,11 @@ const UI = {
       const editBtn = e.target.closest('[data-edit-note]');
       if (editBtn) { UI.handleEditNote(editBtn.dataset.editNote); return; }
       const deleteBtn = e.target.closest('[data-delete-note]');
-      if (deleteBtn) {
-        const noteId = deleteBtn.dataset.deleteNote;
-        UI.handleDeleteNote(noteId);
-      }
-    });
-
-    // Toggle "completata" (checkbox) — stesso schema di attività/appuntamenti.
-    DOM.notesList.addEventListener('change', (e) => {
-      const checkbox = e.target.closest('[data-toggle-note]');
-      if (checkbox) {
-        Notes.toggle(checkbox.dataset.toggleNote);
-        DOM.renderNotes();
-      }
+      if (deleteBtn) { UI.handleDeleteNote(deleteBtn.dataset.deleteNote); return; }
+      const completeBtn = e.target.closest('[data-toggle-note]');
+      if (completeBtn) { Notes.toggle(completeBtn.dataset.toggleNote); DOM.renderNotes(); return; }
+      const pinBtn = e.target.closest('[data-pin-note]');
+      if (pinBtn) { Notes.togglePin(pinBtn.dataset.pinNote); DOM.renderNotes(); return; }
     });
 
     window.addEventListener('resize', Utils.debounce(() => DOM.updateNoteClamps(), 150));
@@ -601,23 +593,18 @@ const UI = {
     DOM.tasksList.addEventListener('click', (e) => {
       const deleteBtn = e.target.closest('[data-delete-task]');
       const editBtn = e.target.closest('[data-edit-task]');
+      const completeBtn = e.target.closest('[data-toggle-task]');
+      const pinBtn = e.target.closest('[data-pin-task]');
 
       if (deleteBtn) {
-        const taskId = deleteBtn.dataset.deleteTask;
-        UI.handleDeleteTask(taskId);
-      }
-
-      if (editBtn) {
-        const taskId = editBtn.dataset.editTask;
-        UI.handleEditTask(taskId);
-      }
-    });
-
-    DOM.tasksList.addEventListener('change', (e) => {
-      const checkbox = e.target.closest('[data-toggle-task]');
-      if (checkbox) {
-        const taskId = checkbox.dataset.toggleTask;
-        Tasks.toggle(taskId);
+        UI.handleDeleteTask(deleteBtn.dataset.deleteTask);
+      } else if (editBtn) {
+        UI.handleEditTask(editBtn.dataset.editTask);
+      } else if (completeBtn) {
+        Tasks.toggle(completeBtn.dataset.toggleTask);
+        DOM.renderTasks();
+      } else if (pinBtn) {
+        Tasks.togglePin(pinBtn.dataset.pinTask);
         DOM.renderTasks();
       }
     });
